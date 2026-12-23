@@ -24,6 +24,9 @@ export function AuthShell({ title, children, aside }: { title: string; children:
   return (
     <div className="mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-[26.5rem] flex-col justify-center px-4 py-10 sm:py-14">
       {aside}
+      <p className="mb-1.5 text-xs font-medium leading-snug text-accent-soft">
+        S.A.M.M.I. <span className="text-ink-mute">(Sophisticated Adaptive Multimodal Machine Intelligence)</span>
+      </p>
       <h1 className="mb-5 font-display text-[2.15rem] font-bold tracking-tight text-white">{title}</h1>
       <div className="rounded-[1.35rem] border border-line bg-surface/95 p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)] backdrop-blur sm:p-7">{children}</div>
     </div>

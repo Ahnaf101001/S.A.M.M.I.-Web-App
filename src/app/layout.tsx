@@ -5,26 +5,36 @@ import "./globals.css";
 import { AuthProvider } from "@/lib/auth-context";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { BRAND } from "@/data/site";
+import { BRAND, SITE_URL } from "@/data/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const display = Space_Grotesk({ subsets: ["latin"], variable: "--font-display-face", display: "swap" });
 
+const DESCRIPTION = `${BRAND.full} is a local-first multimodal voice & desktop AI assistant for Windows: Offline, Hybrid and Online LLM modes, English/বাংলা/Banglish voice, screen & camera vision, 49 PC automation tools and a human-in-the-loop safety gate.`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "production" ? SITE_URL : "http://localhost:3000")),
   title: {
-    default: `${BRAND.short} — ${BRAND.long}`,
-    template: `%s · ${BRAND.short}`,
+    default: BRAND.full,
+    template: `%s · ${BRAND.full}`,
   },
-  description:
-    "S.A.M.M.I. is a local-first multimodal voice & desktop AI assistant for Windows: Offline, Hybrid and Online LLM modes, English/বাংলা/Banglish voice, screen & camera vision, 49 PC automation tools and a human-in-the-loop safety gate.",
+  description: DESCRIPTION,
   applicationName: BRAND.short,
-  keywords: ["S.A.M.M.I.", "Sammy", "AI assistant", "Windows", "Ollama", "local LLM", "voice assistant", "Bangla", "Banglish"],
+  keywords: ["S.A.M.M.I.", "Sophisticated Adaptive Multimodal Machine Intelligence", "Sammy", "AI assistant", "Windows", "Ollama", "local LLM", "voice assistant", "Bangla", "Banglish"],
   openGraph: {
-    title: `${BRAND.short} — ${BRAND.long}`,
-    description: BRAND.tagline,
+    title: BRAND.full,
+    description: DESCRIPTION,
+    url: `${SITE_URL}/`,
+    siteName: BRAND.full,
     images: [{ url: "/screens/hud-overview.png", width: 1360, height: 840, alt: "The S.A.M.M.I. desktop HUD" }],
     type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: BRAND.full,
+    description: DESCRIPTION,
+    images: ["/screens/hud-overview.png"],
   },
 };
 

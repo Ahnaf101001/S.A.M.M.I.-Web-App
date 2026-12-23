@@ -11,15 +11,16 @@ export function Hero() {
       <div className="mx-auto grid grid-cols-1 max-w-7xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 sm:pt-16 lg:grid-cols-[1.08fr_1fr] lg:gap-8 lg:px-8 lg:pb-24 lg:pt-20">
         <Reveal className="relative z-10 text-center lg:text-left">
           <span className="eyebrow">
-            <Sparkles className="h-3.5 w-3.5" />
-            {BRAND.long}
+            <Sparkles className="h-3.5 w-3.5 shrink-0" />
+            <span>{BRAND.full}</span>
           </span>
           <h1 id="hero-title" className="mt-6 font-display text-[2.6rem] font-bold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-[4.1rem]">
             Your PC,{" "}
             <span className="text-gradient">on speaking terms.</span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg lg:mx-0">
-            S.A.M.M.I. — <em className="not-italic text-white">“Sammy”</em> — is a local-first voice &amp; desktop AI for Windows. It listens in
+            <strong className="font-semibold text-white">S.A.M.M.I. (Sophisticated Adaptive Multimodal Machine Intelligence)</strong> —{" "}
+            <em className="not-italic text-white">“Sammy”</em> — is a local-first voice &amp; desktop AI for Windows. It listens in
             English, বাংলা and Banglish, sees your screen, runs 49 built-in PC tools on a local Ollama model, and never does anything
             destructive without your yes.
           </p>

@@ -40,7 +40,7 @@ export function Footer() {
             <Wordmark className="text-sm text-white" />
           </Link>
           <p className="max-w-xs text-sm leading-relaxed text-ink-mute">
-            {BRAND.long}. A local-first voice &amp; desktop AI assistant for Windows, with an Android companion.
+            <span className="text-ink-soft">{BRAND.full}</span> — a local-first voice &amp; desktop AI assistant for Windows, with an Android companion.
           </p>
           <p className="font-mono text-xs text-ink-mute">
             Desktop v{VERSIONS.desktop} · Android v{VERSIONS.android}

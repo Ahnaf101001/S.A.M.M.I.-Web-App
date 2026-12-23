@@ -9,14 +9,25 @@ export const BRAND = {
   short: "S.A.M.M.I.",
   nickname: "Sammy",
   long: "Sophisticated Adaptive Multimodal Machine Intelligence",
+  /** The name spelled out in full — use wherever a visitor first meets the brand. */
+  full: "S.A.M.M.I. (Sophisticated Adaptive Multimodal Machine Intelligence)",
   tagline: "The local-first voice & desktop AI that runs your Windows PC.",
 } as const;
+
+export const SITE_URL = "https://sammiwebapp.netlify.app";
 
 export const VERSIONS = {
   desktop: manifest.desktopVersion,
   android: manifest.androidVersion,
   releaseDate: manifest.releaseDate,
 } as const;
+
+/**
+ * Public GitHub Release that hosts the binaries for the deployed site (they are
+ * too large for Git or a serverless response). Asset names equal each manifest
+ * item's `fileName`. SAMMI_DOWNLOAD_BASE_URL overrides it.
+ */
+export const RELEASE_BASE_URL = `https://github.com/Ahnaf101001/S.A.M.M.I.-Web-App/releases/download/v${manifest.desktopVersion}`;
 
 export const STATS = [
   { value: "49", label: "built-in PC tools" },

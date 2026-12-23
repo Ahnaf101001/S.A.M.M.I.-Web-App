@@ -3,6 +3,7 @@ import path from "node:path";
 import { Readable } from "node:stream";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { getRelease } from "@/data/releases";
+import { RELEASE_BASE_URL } from "@/data/site";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -11,8 +12,11 @@ export const dynamic = "force-dynamic";
  * POST /api/download/:id   (form field: token = Firebase ID token)
  *
  * Verifies the Firebase ID token against Google's public keys (no service
- * account needed), then streams the artifact from SAMMI_ROOT — or redirects
- * to SAMMI_DOWNLOAD_BASE_URL when the binaries are hosted elsewhere.
+ * account needed), then delivers the artifact:
+ *   1. SAMMI_DOWNLOAD_BASE_URL set  -> redirect there (self-hosted mirror);
+ *   2. file present under SAMMI_ROOT -> stream it (local development);
+ *   3. otherwise                     -> redirect to the public GitHub Release
+ *      (the deployed site, where the 150–190 MB binaries are not on disk).
  * A form POST is used so the token never lands in a URL, history or log.
  */
 
@@ -66,11 +70,10 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   const verdict = await authorize(token);
   if (verdict !== "ok") return back(req, verdict);
 
-  const fileOnDisk = path.basename(release.rel);
   const hostedBase = process.env.SAMMI_DOWNLOAD_BASE_URL?.trim();
-  if (hostedBase) {
-    return Response.redirect(`${hostedBase.replace(/\/+$/, "")}/${encodeURIComponent(fileOnDisk)}`, 303);
-  }
+  const redirectTo = (base: string) =>
+    Response.redirect(`${base.replace(/\/+$/, "")}/${encodeURIComponent(release.fileName)}`, 303);
+  if (hostedBase) return redirectTo(hostedBase);
 
   // Artifacts live outside the project at runtime (SAMMI_ROOT); tell the bundler
   // not to trace them into the server output.
@@ -79,7 +82,10 @@ export async function POST(req: Request, ctx: { params: Promise<{ id: string }> 
   const baseDir = release.base === "cache" ? path.join(/*turbopackIgnore: true*/ projectDir, ".cache") : root;
   const abs = path.resolve(/*turbopackIgnore: true*/ baseDir, release.rel);
   // The manifest is the only source of paths; still refuse anything outside its base.
-  if (!abs.startsWith(path.resolve(/*turbopackIgnore: true*/ baseDir) + path.sep) || !existsSync(/*turbopackIgnore: true*/ abs)) return back(req, "missing-file");
+  const insideBase = abs.startsWith(path.resolve(/*turbopackIgnore: true*/ baseDir) + path.sep);
+  if (!insideBase || !existsSync(/*turbopackIgnore: true*/ abs)) {
+    return release.available ? redirectTo(RELEASE_BASE_URL) : back(req, "missing-file");
+  }
 
   const { size } = statSync(/*turbopackIgnore: true*/ abs);
   const stream = Readable.toWeb(createReadStream(/*turbopackIgnore: true*/ abs)) as ReadableStream<Uint8Array>;

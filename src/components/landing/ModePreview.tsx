@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Cloud, Cpu, Globe2, Lock, RotateCcw, ShieldAlert, Wifi, X, Zap } from "lucide-react";
 import { MODES, type ModeId } from "@/data/site";
@@ -32,8 +32,13 @@ function Meter({ label, value, display, color }: { label: string; value: number;
   );
 }
 
+const MODE_IDS = Object.keys(MODES) as ModeId[];
+
 export function ModePreview() {
   const [mode, setMode] = useState<ModeId>("hybrid");
+  const rootRef = useRef<HTMLDivElement>(null);
+  const tabRefs = useRef<Partial<Record<ModeId, HTMLButtonElement | null>>>({});
+  const [inView, setInView] = useState(false);
   const [decision, setDecision] = useState<Exclude<Decision, "timeout">>("pending");
   const [seconds, setSeconds] = useState(90);
   const [tele, setTele] = useState(BASE.hybrid);
@@ -58,14 +63,54 @@ export function ModePreview() {
     return () => window.clearInterval(id);
   }, [mode]);
 
+  // Only run the demo clock (and accept Y/N) while the panel is on screen, so
+  // visitors don't scroll down to a prompt that already timed out.
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   // Approval countdown: no answer in 90 s → denied automatically.
   const expired = seconds === 0;
   useEffect(() => {
-    if (decision !== "pending" || expired) return;
+    if (decision !== "pending" || expired || !inView) return;
     const id = window.setInterval(() => setSeconds((s) => Math.max(0, s - 1)), 1000);
     return () => window.clearInterval(id);
-  }, [decision, expired]);
+  }, [decision, expired, inView]);
   const outcome: Decision = decision === "pending" && expired ? "timeout" : decision;
+
+  // Y / N answer the approval, as in the desktop HUD.
+  useEffect(() => {
+    if (outcome !== "pending" || !inView) return;
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      const k = e.key.toLowerCase();
+      if (k === "y") setDecision("approved");
+      else if (k === "n") setDecision("denied");
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [outcome, inView]);
+
+  // WAI-ARIA tabs: arrows / Home / End move between modes.
+  const onTabKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    const i = MODE_IDS.indexOf(mode);
+    const next =
+      e.key === "ArrowRight" ? MODE_IDS[(i + 1) % MODE_IDS.length]
+      : e.key === "ArrowLeft" ? MODE_IDS[(i - 1 + MODE_IDS.length) % MODE_IDS.length]
+      : e.key === "Home" ? MODE_IDS[0]
+      : e.key === "End" ? MODE_IDS[MODE_IDS.length - 1]
+      : null;
+    if (!next) return;
+    e.preventDefault();
+    setMode(next);
+    tabRefs.current[next]?.focus();
+  };
 
   const reset = () => {
     setDecision("pending");
@@ -80,7 +125,7 @@ export function ModePreview() {
         : { text: "DENIED", cls: "text-rose border-rose/40 bg-rose/10" };
 
   return (
-    <div className="glass overflow-hidden rounded-3xl shadow-[0_40px_120px_-40px_rgba(34,211,238,0.35)]">
+    <div ref={rootRef} className="glass overflow-hidden rounded-3xl shadow-[0_40px_120px_-40px_rgba(34,211,238,0.35)]">
       {/* HUD title bar */}
       <div className="flex flex-col gap-3 border-b border-line px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <div className="flex items-center gap-2">
@@ -90,16 +135,23 @@ export function ModePreview() {
           <span className="ml-3 font-mono text-[11px] tracking-[0.25em] text-ink-mute">S.A.M.M.I. HUD</span>
         </div>
         <div role="tablist" aria-label="Network mode" className="grid grid-cols-3 rounded-xl border border-line bg-abyss/70 p-1">
-          {(Object.keys(MODES) as ModeId[]).map((id) => {
+          {MODE_IDS.map((id) => {
             const Icon = MODE_ICONS[id];
             const active = id === mode;
             return (
               <button
                 key={id}
+                ref={(el) => {
+                  tabRefs.current[id] = el;
+                }}
+                id={`mode-tab-${id}`}
                 role="tab"
                 type="button"
                 aria-selected={active}
+                aria-controls="mode-panel"
+                tabIndex={active ? 0 : -1}
                 onClick={() => setMode(id)}
+                onKeyDown={onTabKey}
                 className={`relative flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:px-4 ${active ? "text-[#02121a]" : "text-ink-soft hover:text-white"}`}
               >
                 {active && <motion.span layoutId="mode-pill" className="absolute inset-0 rounded-lg" style={{ background: MODES[id].accent }} transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
@@ -113,7 +165,7 @@ export function ModePreview() {
 
       <div className="grid grid-cols-1 gap-px bg-line lg:grid-cols-[1.25fr_1fr]">
         {/* Mode details + activity */}
-        <div className="min-w-0 space-y-5 bg-surface/95 p-5 sm:p-6">
+        <div id="mode-panel" role="tabpanel" aria-labelledby={`mode-tab-${mode}`} className="min-w-0 space-y-5 bg-surface/95 p-5 sm:p-6">
           <div>
             <p className="font-mono text-[11px] tracking-[0.22em]" style={{ color: m.accent }}>
               {m.route}
@@ -171,11 +223,11 @@ export function ModePreview() {
               {outcome === "pending" ? (
                 <motion.div key="ask" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-4">
                   <div className="flex flex-col gap-2 sm:flex-row">
-                    <button type="button" onClick={() => setDecision("approved")} className="btn flex-1 bg-emerald/90 py-2.5 text-[#05261b] hover:bg-emerald">
-                      <Check className="h-4 w-4" /> Approve <span className="kbd ml-1 border-black/20 bg-black/10 text-[#05261b]">Y</span>
+                    <button type="button" aria-keyshortcuts="Y" onClick={() => setDecision("approved")} className="btn flex-1 bg-emerald/90 py-2.5 text-[#05261b] hover:bg-emerald">
+                      <Check className="h-4 w-4" /> Approve <span className="kbd ml-1 border-black/20 bg-black/10 text-[#05261b]" aria-hidden>Y</span>
                     </button>
-                    <button type="button" onClick={() => setDecision("denied")} className="btn btn-secondary flex-1 py-2.5">
-                      <X className="h-4 w-4" /> Deny <span className="kbd ml-1">N</span>
+                    <button type="button" aria-keyshortcuts="N" onClick={() => setDecision("denied")} className="btn btn-secondary flex-1 py-2.5">
+                      <X className="h-4 w-4" /> Deny <span className="kbd ml-1" aria-hidden>N</span>
                     </button>
                   </div>
                   <div className="mt-3 flex items-center gap-2">

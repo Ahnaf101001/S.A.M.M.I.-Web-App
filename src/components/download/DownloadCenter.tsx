@@ -278,7 +278,7 @@ export function DownloadCenter() {
         </span>
         <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Download Center</h1>
         <p className="mt-2 max-w-2xl text-ink-soft">
-          Official S.A.M.M.I. builds. Every file is listed with its exact size and SHA-256 so you can verify it before running it.
+          Official builds of <strong className="font-semibold text-white">S.A.M.M.I. (Sophisticated Adaptive Multimodal Machine Intelligence)</strong>. Every file is listed with its exact size and SHA-256 so you can verify it before running it.
         </p>
       </header>
 
