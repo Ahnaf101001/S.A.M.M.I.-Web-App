@@ -25,12 +25,12 @@ const PIPELINE = [
     step: "04",
     title: "Act & speak",
     color: "#22d3ee",
-    items: ["48 tools: Windows, files, web, media", "Answers stream with citations", "Kokoro / Edge neural / OpenAI TTS", "Barge-in stops speech in ~0.2 s"],
+    items: ["49 tools: Windows, files, web, media", "Answers stream with citations", "Kokoro / Edge neural / OpenAI TTS", "Barge-in stops speech in ~0.2 s"],
   },
 ];
 
 const PROVIDERS = [
-  { name: "Ollama", tag: "local", desc: "qwen2.5:3b · qwen2.5vl:3b · nomic-embed-text" },
+  { name: "Ollama", tag: "local", desc: "sammi-qwen2.5:3b · qwen2.5vl:3b · nomic-embed-text" },
   { name: "llama.cpp", tag: "local", desc: "Managed llama-server · key-protected · localhost-only" },
   { name: "Gemini", tag: "cloud", desc: "Your key · dynamic model registry" },
   { name: "OpenAI", tag: "cloud", desc: "Your key · chat, vision, voice, images" },

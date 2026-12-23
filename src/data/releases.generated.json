@@ -1,84 +1,84 @@
 {
-  "desktopVersion": "4.7.0",
-  "androidVersion": "1.4.0",
-  "releaseDate": "2026-12-09T12:24:42.720Z",
+  "desktopVersion": "4.8.0",
+  "androidVersion": "1.4.1",
+  "releaseDate": "2026-12-23T11:04:52.153Z",
   "items": [
     {
       "id": "windows-installer",
       "base": "root",
-      "rel": "Installer/SAMMI-Setup-4.7.0.exe",
-      "fileName": "SAMMI-Setup-4.7.0.exe",
-      "version": "4.7.0",
+      "rel": "Installer/SAMMI-Setup-4.8.0.exe",
+      "fileName": "SAMMI-Setup-4.8.0.exe",
+      "version": "4.8.0",
       "available": true,
-      "size": 151802677,
-      "sha256": "c71d5b47a165ce4362b5cdf83a6566d05dd678cd6dcbcf93500f698ebb7493d5",
-      "modified": "2026-12-09T12:24:36.385Z"
+      "size": 151902601,
+      "sha256": "add9712213c125850032370dad46992fcb16faac1581d73eee40978b88e4f6f7",
+      "modified": "2026-12-23T11:04:48.163Z"
     },
     {
       "id": "windows-portable",
       "base": "root",
-      "rel": "Installer/SAMMI-Portable-4.7.0-win-x64.zip",
-      "fileName": "SAMMI-Portable-4.7.0-win-x64.zip",
-      "version": "4.7.0",
+      "rel": "Installer/SAMMI-Portable-4.8.0-win-x64.zip",
+      "fileName": "SAMMI-Portable-4.8.0-win-x64.zip",
+      "version": "4.8.0",
       "available": true,
-      "size": 190987680,
-      "sha256": "63d327fcfda61e633e6e3b6e92824c0c8861ae6a1a15a9b6878b1a7f01c6e2d2",
-      "modified": "2026-12-09T12:23:52.962Z"
+      "size": 191093467,
+      "sha256": "1fd73991cf6255238d99c2056a03c7e3e170f4e4cd4c20fb7966745bd07da28f",
+      "modified": "2026-12-23T11:04:15.346Z"
     },
     {
       "id": "android-apk",
       "base": "root",
       "rel": "APK/S.A.M.M.I.apk",
-      "fileName": "SAMMI-Companion-1.4.0.apk",
-      "version": "1.4.0",
+      "fileName": "SAMMI-Companion-1.4.1.apk",
+      "version": "1.4.1",
       "available": true,
-      "size": 742455,
-      "sha256": "ca0fa3056657158e7681efbf3db2b2612ab311c3e705a371855e4539da622cee",
-      "modified": "2026-12-08T20:07:05.390Z"
+      "size": 742454,
+      "sha256": "9939e1c1a669ecfaa2bd038e691d8607c73299eb6d7b67af0056a6038d49d289",
+      "modified": "2026-12-23T10:59:09.235Z"
     },
     {
       "id": "docs-bundle",
       "base": "cache",
-      "rel": "downloads/SAMMI-Offline-Docs-4.7.0.zip",
-      "fileName": "SAMMI-Offline-Docs-4.7.0.zip",
-      "version": "4.7.0",
+      "rel": "downloads/SAMMI-Offline-Docs-4.8.0.zip",
+      "fileName": "SAMMI-Offline-Docs-4.8.0.zip",
+      "version": "4.8.0",
       "available": true,
-      "size": 4785880,
-      "sha256": "0970988620267300f0dc3ca778b949cf055931f9f1884aa967ece5739db7148d",
-      "modified": "2026-12-23T09:21:14.110Z"
+      "size": 4831769,
+      "sha256": "91be64c8143b1bfb303146141593d8174410b0630df3b049c158a08e1a4cdf3b",
+      "modified": "2026-12-23T11:13:29.977Z"
     },
     {
       "id": "guide-installation",
       "base": "root",
       "rel": "Guide/SAMMI_Installation_Guide.pdf",
       "fileName": "SAMMI_Installation_Guide.pdf",
-      "version": "4.7.0",
+      "version": "4.8.0",
       "available": true,
-      "size": 1009814,
-      "sha256": "6d5b160ea8ab7e32dda512f5a88d0ab497f438b2874a2ebd0ce1e3fc0e5a9832",
-      "modified": "2026-12-23T08:54:31.927Z"
+      "size": 1018393,
+      "sha256": "afd3c7b36f3ca7d3202ff992a5a37a570709e0cddfe27d8566b3a86a02c51bf5",
+      "modified": "2026-12-23T10:58:41.004Z"
     },
     {
       "id": "guide-manual",
       "base": "root",
       "rel": "Guide/SAMMI_User_Manual.pdf",
       "fileName": "SAMMI_User_Manual.pdf",
-      "version": "4.7.0",
+      "version": "4.8.0",
       "available": true,
-      "size": 3890475,
-      "sha256": "57953bae3d162379c336111326a13533972b691139ea85ce03abf41005294094",
-      "modified": "2026-12-23T08:54:33.140Z"
+      "size": 3930130,
+      "sha256": "7daae7877aa12cdd6952a8616c983bb0570bc46550cb46f7a601b0badd64d3fd",
+      "modified": "2026-12-23T10:58:42.626Z"
     },
     {
       "id": "guide-start-stop",
       "base": "root",
       "rel": "Guide/SAMMI_Start_and_Stop_System_Guide.pdf",
       "fileName": "SAMMI_Start_and_Stop_System_Guide.pdf",
-      "version": "4.7.0",
+      "version": "4.8.0",
       "available": true,
-      "size": 538841,
-      "sha256": "066bfb84b41db72c7d4229f28105afdeaf97ebfeb46b477cd4cce885cb48f925",
-      "modified": "2026-12-23T08:54:33.467Z"
+      "size": 539548,
+      "sha256": "4972ba1831c19a718c89e9925bc96273fbc699f746a242308037a9a22bb5d9c1",
+      "modified": "2026-12-23T10:58:43.942Z"
     }
   ]
 }

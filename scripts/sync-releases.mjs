@@ -32,7 +32,7 @@ const bundleDir = path.join(cacheDir, "downloads");
 const hashCachePath = path.join(cacheDir, "release-hashes.json");
 const outPath = path.join(projectDir, "src", "data", "releases.generated.json");
 
-const ANDROID_VERSION = "1.4.0"; // Reports/CHANGELOG.md: "Android app unchanged at 1.4.0"
+const ANDROID_VERSION = "1.4.1"; // S.A.M.M.I/mobile/build-apk.ps1 VersionName (Reports/CHANGELOG.md)
 
 function loadEnvFile(file) {
   if (!existsSync(file)) return;

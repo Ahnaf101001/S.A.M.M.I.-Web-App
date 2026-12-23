@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: `%s · ${BRAND.short}`,
   },
   description:
-    "S.A.M.M.I. is a local-first multimodal voice & desktop AI assistant for Windows: Offline, Hybrid and Online LLM modes, English/বাংলা/Banglish voice, screen & camera vision, 48 PC automation tools and a human-in-the-loop safety gate.",
+    "S.A.M.M.I. is a local-first multimodal voice & desktop AI assistant for Windows: Offline, Hybrid and Online LLM modes, English/বাংলা/Banglish voice, screen & camera vision, 49 PC automation tools and a human-in-the-loop safety gate.",
   applicationName: BRAND.short,
   keywords: ["S.A.M.M.I.", "Sammy", "AI assistant", "Windows", "Ollama", "local LLM", "voice assistant", "Bangla", "Banglish"],
   openGraph: {

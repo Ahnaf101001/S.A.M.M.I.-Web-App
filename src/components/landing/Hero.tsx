@@ -20,7 +20,7 @@ export function Hero() {
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg lg:mx-0">
             S.A.M.M.I. — <em className="not-italic text-white">“Sammy”</em> — is a local-first voice &amp; desktop AI for Windows. It listens in
-            English, বাংলা and Banglish, sees your screen, runs 48 built-in PC tools on a local Ollama model, and never does anything
+            English, বাংলা and Banglish, sees your screen, runs 49 built-in PC tools on a local Ollama model, and never does anything
             destructive without your yes.
           </p>
 

@@ -192,7 +192,7 @@ export function DocsBrowser() {
       <header className="max-w-3xl">
         <span className="eyebrow">Documentation</span>
         <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">S.A.M.M.I. Docs</h1>
-        <p className="mt-2 text-ink-soft">Installation, voice commands, every tool, safety and troubleshooting — from the official v4.7 guides.</p>
+        <p className="mt-2 text-ink-soft">Installation, voice commands, every tool, safety and troubleshooting — from the official v4.8 guides.</p>
       </header>
 
       <div className="sticky top-16 z-30 -mx-4 mt-8 bg-void/85 px-4 py-3 backdrop-blur-md sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">

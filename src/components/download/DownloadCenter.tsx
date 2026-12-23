@@ -303,7 +303,7 @@ export function DownloadCenter() {
               first-run wizard when it finishes.
             </p>
             <ul className="mt-5 grid grid-cols-1 gap-2 text-[13px] text-ink-soft sm:grid-cols-2">
-              {["48 tools · Offline / Hybrid / Online", "Local Ollama & llama.cpp, or your own keys", "Optional local image engine (asks first)", "Upgrades in place — settings are kept"].map((t) => (
+              {["49 tools · Offline / Hybrid / Online", "Local Ollama & llama.cpp, or your own keys", "Optional local image engine (asks first)", "Upgrades in place — settings are kept"].map((t) => (
                 <li key={t} className="flex gap-2">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald" /> {t}
                 </li>

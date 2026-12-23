@@ -19,8 +19,8 @@ export const VERSIONS = {
 } as const;
 
 export const STATS = [
-  { value: "48", label: "built-in PC tools" },
-  { value: "421", label: "unit tests passing (v4.7)" },
+  { value: "49", label: "built-in PC tools" },
+  { value: "468", label: "unit tests passing (v4.8)" },
   { value: "74–78", label: "tokens/s on a 4 GB RTX 3050 Ti" },
   { value: "0", label: "cloud calls in Offline mode" },
 ] as const;
@@ -97,13 +97,14 @@ export const REQUIREMENTS = [
 
 export const VRAM_TIERS = [
   { vram: "No GPU / < 4 GB", chat: "qwen2.5:3b (CPU) or cloud", vision: "—", image: "Cloud media or FFmpeg storyboard" },
-  { vram: "4 GB (RTX 3050 Ti)", chat: "qwen2.5:3b (default)", vision: "qwen2.5vl:3b", image: "ComfyUI + SD 1.5 (512 px) / SDXL-Turbo" },
+  { vram: "4 GB (RTX 3050 Ti)", chat: "sammi-qwen2.5:3b (default, from qwen2.5:3b)", vision: "qwen2.5vl:3b", image: "ComfyUI + SD 1.5 (512 px) / SDXL-Turbo" },
   { vram: "8 GB", chat: "qwen2.5:7b / llama3.1:8b", vision: "qwen2.5vl:7b", image: "ComfyUI SDXL / Flux-schnell (fp8)" },
   { vram: "12 GB+", chat: "qwen2.5:14b / gemma3:12b", vision: "gemma3:12b", image: "Flux-dev, Wan 2.x / CogVideoX video" },
 ] as const;
 
 export const OLLAMA_MODELS = [
-  { cmd: "ollama pull qwen2.5:3b", note: "Chat + tool calling (default brain)" },
+  { cmd: "ollama pull qwen2.5:3b", note: "Chat + tool calling (base model)" },
+  { cmd: "ollama create sammi-qwen2.5:3b -f ollama\\Modelfile", note: "S.A.M.M.I.'s own model: persona + 4 GB tuning (optional; falls back to qwen2.5:3b)" },
   { cmd: "ollama pull nomic-embed-text", note: "Semantic memory search for the vault" },
   { cmd: "ollama pull qwen2.5vl:3b", note: "Screen & camera vision (optional)" },
 ] as const;

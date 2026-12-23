@@ -1,6 +1,6 @@
 /**
  * Documentation content extracted from H:\S.A.M.M.I\Guide\SAMMI_Installation_Guide.md
- * and SAMMI_User_Manual.md (v4.7).
+ * and SAMMI_User_Manual.md (v4.8).
  */
 import { OLLAMA_MODELS, REQUIREMENTS, VERSIONS, VRAM_TIERS } from "./site";
 
@@ -64,7 +64,8 @@ export const DOCS: DocSection[] = [
       { type: "p", text: "Install Ollama from https://ollama.com/download (or with winget), then pull the models. The installed S.A.M.M.I. starts Ollama by itself when it is installed but not running, uses one request slot, and stops that Ollama instance again on shutdown." },
       { type: "code", code: ["winget install Ollama.Ollama", ...OLLAMA_MODELS.map((m) => `${m.cmd}   # ${m.note}`)].join("\n") },
       { type: "p", text: "Optional — llama.cpp for faster answers: unpack a Windows CUDA build of llama-server (with cudart64_*, cublas64_* and cublasLt64_* DLLs) into Engines\\llama.cpp next to the S.A.M.M.I. folder and pick Local · llama.cpp as the provider. S.A.M.M.I. runs it hidden on 127.0.0.1 with a random key, using your Ollama model's GGUF file — no second download." },
-      { type: "note", text: "Measured on an RTX 3050 Ti Laptop (4 GB): qwen2.5:3b with 37/37 layers on the GPU, 2307 MiB VRAM, 74–78 tokens/s." },
+      { type: "p", text: "S.A.M.M.I.'s own model, sammi-qwen2.5:3b, is qwen2.5:3b with her identity, tool-calling rules and 4 GB-GPU settings (num_ctx 4096, temperature 0.4) built in by the Modelfile in the app's ollama folder. It shares the qwen2.5:3b weights, so it needs no extra disk space. S.A.M.M.I. switches to it once when it appears, and falls back to qwen2.5:3b when it is missing. Install-SAMMI.ps1 creates it for you." },
+      { type: "note", text: "Measured on an RTX 3050 Ti Laptop (4 GB): qwen2.5:3b with 37/37 layers on the GPU, 2307 MiB VRAM, 74–78 tokens/s. Tool-routing check (20 English, Banglish and Bangla commands through the real router and tool selection): sammi-qwen2.5:3b 20/20, stock qwen2.5:3b 19/20." },
     ],
   },
   {
@@ -104,6 +105,7 @@ export const DOCS: DocSection[] = [
           ["Banglish (“chrome kholo”, “volume barao”)", "✓ fast commands and LLM", "Bangla / Banglish"],
         ],
       },
+      { type: "p", text: "Ask Sammy about herself: questions such as “How do I turn on the wake word?”, “sammi er wake word kivabe chalu korbo?” or “স্যামি কীভাবে বন্ধ করব?” are answered from her own manuals (the sammi_help tool searches the User Manual, Installation Guide and Start & Stop Guide, fully offline)." },
       { type: "note", text: "“I may have misheard”: push-to-talk transcripts below 55 % confidence are not acted on — the text goes into the input box so you can fix it and press Enter." },
     ],
   },
@@ -133,7 +135,7 @@ export const DOCS: DocSection[] = [
   {
     id: "tools",
     group: "Reference",
-    title: "All 48 tools & example prompts",
+    title: "All 49 tools & example prompts",
     summary: "You never pick tools yourself — say what you want and the router or planner chooses.",
     blocks: [
       { type: "p", text: "Common commands go straight to the right tool through the fast router; everything else is planned by the AI, which may chain several tools. Tier 1 runs immediately; Tier 2 always pauses for your approval; dynamic tools are Tier 1 for read/list/scan actions and Tier 2 for the destructive variant. In Offline mode the web tools are disabled." },

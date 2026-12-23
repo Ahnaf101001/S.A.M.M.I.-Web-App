@@ -1,5 +1,5 @@
 /**
- * The 48 tools registered in S.A.M.M.I/src/main/tools/*.ts, with examples from
+ * The 49 tools registered in S.A.M.M.I/src/main/tools/*.ts, with examples from
  * Guide/SAMMI_User_Manual.md §13. Tier "dynamic" = read/list actions run
  * immediately (Tier 1); the destructive variant pauses for approval (Tier 2).
  */
@@ -54,6 +54,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
     title: "Memory vault & files",
     tools: [
       { name: "vault_search", desc: "Hybrid semantic + keyword search across the Markdown vault.", tier: 1, examples: ["Search my notes for docker", "amar notes e python niye ki ache?"] },
+      { name: "sammi_help", desc: "Answers questions about S.A.M.M.I. itself from her own manuals (offline RAG).", tier: 1, examples: ["How do I turn on the wake word?", "sammi er wake word kivabe chalu korbo?", "স্যামি কীভাবে বন্ধ করব?"] },
       { name: "vault_read_note", desc: "Read a vault note by path or name.", tier: 1, examples: ["Open today's daily note"] },
       { name: "vault_write_note", desc: "Create a Markdown note in the vault.", tier: 1, examples: ["Save this as a knowledge note about React hooks"] },
       { name: "vault_update_note", desc: "Append safely, or replace text (needs approval).", tier: "dynamic", examples: ["Add to my thesis note: chapter 2 done"] },
