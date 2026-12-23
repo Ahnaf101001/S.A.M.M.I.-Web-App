@@ -197,7 +197,7 @@ export function NeuralCore({ className = "", interactive = true }: { className?:
             <circle cx="200" cy="200" r="178" fill="none" stroke={state.color} strokeOpacity="0.45" strokeWidth="2" strokeDasharray="80 60 20 60" strokeLinecap="round" style={{ transition: "stroke 1s" }} />
           </g>
           <g className="animate-spin-slower" style={{ transformOrigin: "200px 200px" }}>
-            <circle cx="200" cy="200" r="162" fill="none" stroke="rgb(139 124 248 / 0.35)" strokeDasharray="2 10" />
+            <circle cx="200" cy="200" r="162" fill="none" stroke="rgb(34 211 238 / 0.35)" strokeDasharray="2 10" />
             <circle cx="200" cy="200" r="150" fill="none" stroke={state.color} strokeOpacity="0.22" strokeWidth="1.5" strokeDasharray="140 90" style={{ transition: "stroke 1s" }} />
           </g>
         </svg>

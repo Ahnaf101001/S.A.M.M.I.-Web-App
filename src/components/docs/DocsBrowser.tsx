@@ -19,7 +19,7 @@ function Highlight({ text, terms }: { text: string; terms: string[] }) {
     <>
       {text.split(re).map((part, i) =>
         i % 2 === 1 ? (
-          <mark key={i} className="rounded bg-periwinkle/30 px-0.5 text-white">
+          <mark key={i} className="rounded bg-accent/30 px-0.5 text-white">
             {part}
           </mark>
         ) : (
@@ -95,7 +95,7 @@ function Block({ block, terms }: { block: DocBlock; terms: string[] }): ReactNod
     case "list": {
       const Tag = block.ordered ? "ol" : "ul";
       return (
-        <Tag className={`space-y-2 pl-5 text-[15px] leading-relaxed text-ink-soft ${block.ordered ? "list-decimal marker:text-periwinkle-soft" : "list-disc marker:text-periwinkle/70"}`}>
+        <Tag className={`space-y-2 pl-5 text-[15px] leading-relaxed text-ink-soft ${block.ordered ? "list-decimal marker:text-accent-soft" : "list-disc marker:text-accent/70"}`}>
           {block.items.map((it) => (
             <li key={it} className="pl-1">
               <Highlight text={it} terms={terms} />
@@ -262,7 +262,7 @@ export function DocsBrowser() {
           )}
           {visible.map((s) => (
             <section key={s.id} id={s.id} className="glass scroll-mt-44 rounded-3xl p-6 sm:p-8" aria-labelledby={`${s.id}-title`}>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-periwinkle-soft">{s.group}</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent-soft">{s.group}</p>
               <h2 id={`${s.id}-title`} className="mt-2 font-display text-2xl font-bold text-white">
                 <Highlight text={s.title} terms={terms} />
               </h2>

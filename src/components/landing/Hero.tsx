@@ -49,7 +49,7 @@ export function Hero() {
         </Reveal>
 
         <div className="relative mx-auto w-full max-w-[30rem] lg:max-w-none">
-          <div className="absolute inset-[12%] rounded-full bg-periwinkle/20 blur-3xl" aria-hidden />
+          <div className="absolute inset-[12%] rounded-full bg-accent/20 blur-3xl" aria-hidden />
           <NeuralCore />
         </div>
       </div>

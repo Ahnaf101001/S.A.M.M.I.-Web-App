@@ -23,7 +23,7 @@ function Avatar({ user }: { user: AppUser }) {
         // eslint-disable-next-line @next/next/no-img-element -- provider avatars come from many hosts
         <img src={user.photoURL} alt="" referrerPolicy="no-referrer" className="h-9 w-9 rounded-full border border-line-strong object-cover" />
       ) : (
-        <span className="grid h-9 w-9 place-items-center rounded-full border border-periwinkle/40 bg-gradient-to-br from-periwinkle/40 to-cyan/20 text-xs font-bold text-white">
+        <span className="grid h-9 w-9 place-items-center rounded-full border border-accent/40 bg-gradient-to-br from-accent/40 to-cyan/20 text-xs font-bold text-white">
           {initials(user)}
         </span>
       )}
@@ -72,7 +72,7 @@ export function Navbar() {
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8" aria-label="Main">
         <Link href="/" className="group flex items-center gap-2.5" aria-label="S.A.M.M.I. home">
           <Emblem size={34} />
-          <Wordmark className="text-[15px] text-white transition group-hover:text-periwinkle-soft" />
+          <Wordmark className="text-[15px] text-white transition group-hover:text-accent-soft" />
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">

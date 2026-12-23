@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070711",
+  themeColor: "#030812",
   colorScheme: "dark",
 };
 
@@ -41,7 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AuthProvider>
           <a
             href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-periwinkle focus:px-4 focus:py-2 focus:text-[#120f2b]"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-[#02121a]"
           >
             Skip to content
           </a>
@@ -55,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             position="top-center"
             richColors
             closeButton
-            toastOptions={{ style: { background: "#131226", border: "1px solid rgb(255 255 255 / 0.12)", color: "#ecebff" } }}
+            toastOptions={{ style: { background: "#060d1a", border: "1px solid rgb(34 211 238 / 0.2)", color: "#e2e8f0" } }}
           />
         </AuthProvider>
       </body>

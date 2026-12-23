@@ -80,7 +80,7 @@ export function ModePreview() {
         : { text: "DENIED", cls: "text-rose border-rose/40 bg-rose/10" };
 
   return (
-    <div className="glass overflow-hidden rounded-3xl shadow-[0_40px_120px_-40px_rgba(139,124,248,0.35)]">
+    <div className="glass overflow-hidden rounded-3xl shadow-[0_40px_120px_-40px_rgba(34,211,238,0.35)]">
       {/* HUD title bar */}
       <div className="flex flex-col gap-3 border-b border-line px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <div className="flex items-center gap-2">
@@ -100,7 +100,7 @@ export function ModePreview() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setMode(id)}
-                className={`relative flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:px-4 ${active ? "text-[#120f2b]" : "text-ink-soft hover:text-white"}`}
+                className={`relative flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition sm:px-4 ${active ? "text-[#02121a]" : "text-ink-soft hover:text-white"}`}
               >
                 {active && <motion.span layoutId="mode-pill" className="absolute inset-0 rounded-lg" style={{ background: MODES[id].accent }} transition={{ type: "spring", stiffness: 420, damping: 34 }} />}
                 <Icon className="relative h-3.5 w-3.5" />
@@ -221,10 +221,10 @@ export function ModePreview() {
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald" /> every 2 s
             </span>
           </div>
-          <Meter label="CPU" value={tele.cpu} display={`${tele.cpu.toFixed(0)}%`} color="linear-gradient(90deg,#22d3ee,#818cf8)" />
+          <Meter label="CPU" value={tele.cpu} display={`${tele.cpu.toFixed(0)}%`} color="linear-gradient(90deg,#0891b2,#22d3ee)" />
           <Meter label="RAM" value={tele.ram} display={`${((tele.ram / 100) * 15.7).toFixed(1)} / 15.7 GB`} color="linear-gradient(90deg,#34d399,#22d3ee)" />
-          <Meter label="GPU" value={tele.gpu} display={`${tele.gpu.toFixed(0)}% · ${(52 + tele.gpu * 0.3).toFixed(0)}°C`} color="linear-gradient(90deg,#818cf8,#a79cfb)" />
-          <Meter label="VRAM" value={(tele.vram / 4) * 100} display={`${tele.vram.toFixed(1)} / 4.0 GB`} color="linear-gradient(90deg,#8b7cf8,#fb923c)" />
+          <Meter label="GPU" value={tele.gpu} display={`${tele.gpu.toFixed(0)}% · ${(52 + tele.gpu * 0.3).toFixed(0)}°C`} color="linear-gradient(90deg,#14b8a6,#2dd4bf)" />
+          <Meter label="VRAM" value={(tele.vram / 4) * 100} display={`${tele.vram.toFixed(1)} / 4.0 GB`} color="linear-gradient(90deg,#22d3ee,#a5f3fc)" />
           <div className="flex items-baseline justify-between">
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-mute">Network</span>
             <span className="font-mono text-sm font-semibold tabular-nums text-emerald">

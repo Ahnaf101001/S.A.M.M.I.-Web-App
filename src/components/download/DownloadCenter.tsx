@@ -173,7 +173,7 @@ function Checklist() {
         </span>
       </div>
       <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/6">
-        <div className="h-full rounded-full bg-gradient-to-r from-periwinkle to-emerald transition-[width] duration-500" style={{ width: `${(count / CHECKLIST.length) * 100}%` }} />
+        <div className="h-full rounded-full bg-gradient-to-r from-accent to-emerald transition-[width] duration-500" style={{ width: `${(count / CHECKLIST.length) * 100}%` }} />
       </div>
       <ol className="mt-5 space-y-2">
         {CHECKLIST.map((c) => {
@@ -285,12 +285,12 @@ export function DownloadCenter() {
       <WelcomeBar />
 
       {/* Primary Windows card */}
-      <article className="relative overflow-hidden rounded-3xl border border-periwinkle/30 bg-gradient-to-br from-surface-2 via-surface to-abyss p-6 shadow-[0_40px_120px_-50px_rgba(139,124,248,0.6)] sm:p-8">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-periwinkle/20 blur-3xl" aria-hidden />
+      <article className="relative overflow-hidden rounded-3xl border border-accent/30 bg-gradient-to-br from-surface-2 via-surface to-abyss p-6 shadow-[0_40px_120px_-50px_rgba(34,211,238,0.6)] sm:p-8">
+        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/20 blur-3xl" aria-hidden />
         <div className="relative grid grid-cols-1 gap-8 lg:grid-cols-[1.3fr_1fr]">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-periwinkle/15 px-3 py-1 text-xs font-semibold text-periwinkle-soft ring-1 ring-periwinkle/30">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-xs font-semibold text-accent-soft ring-1 ring-accent/30">
                 <WindowsGlyph className="h-3.5 w-3.5" /> Windows 10 / 11 · x64
               </span>
               <span className="rounded-full bg-emerald/10 px-3 py-1 font-mono text-xs text-emerald ring-1 ring-emerald/25">v{installer?.version ?? VERSIONS.desktop} · latest</span>
@@ -358,7 +358,7 @@ export function DownloadCenter() {
 
         <SecondaryCard
           icon={BookOpen}
-          color="#8b7cf8"
+          color="#22d3ee"
           title="Offline Setup & User Manual bundle"
           meta={`v${bundle?.version ?? VERSIONS.desktop} · ZIP · ${guides.length} PDF guides + README`}
           body="Installation Guide, User Manual and Start & Stop System Guide as PDFs, for setting up machines without internet."
@@ -375,7 +375,7 @@ export function DownloadCenter() {
                   disabled={!g.available}
                   className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] text-ink-soft transition hover:bg-white/5 hover:text-white disabled:opacity-50"
                 >
-                  <FileText className="h-4 w-4 shrink-0 text-periwinkle-soft" />
+                  <FileText className="h-4 w-4 shrink-0 text-accent-soft" />
                   <span className="truncate">{g.fileName}</span>
                   <span className="ml-auto shrink-0 font-mono text-[11px] text-ink-mute">{formatBytes(g.size)}</span>
                 </button>

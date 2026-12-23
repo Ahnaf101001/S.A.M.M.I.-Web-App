@@ -99,8 +99,8 @@ export function SignUpForm() {
     return (
       <AuthShell title="Verify your email">
         <div className="space-y-5" aria-live="polite">
-          <div className="flex gap-3 rounded-xl border border-periwinkle/30 bg-periwinkle/[0.07] p-4 text-sm leading-relaxed text-ink-soft">
-            <MailCheck className="mt-0.5 h-5 w-5 shrink-0 text-periwinkle-soft" />
+          <div className="flex gap-3 rounded-xl border border-accent/30 bg-accent/[0.07] p-4 text-sm leading-relaxed text-ink-soft">
+            <MailCheck className="mt-0.5 h-5 w-5 shrink-0 text-accent-soft" />
             <p>
               We sent a verification link to <span className="font-semibold text-white">{created}</span>. Open it to confirm your account, then come
               back here.

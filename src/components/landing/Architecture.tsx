@@ -91,7 +91,7 @@ export function Architecture() {
 
         <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.15fr]">
           <Reveal className="glass rounded-2xl p-5 sm:p-6">
-            <h3 className="font-mono text-[11px] tracking-[0.22em] text-periwinkle-soft">PROVIDER ROUTER</h3>
+            <h3 className="font-mono text-[11px] tracking-[0.22em] text-accent-soft">PROVIDER ROUTER</h3>
             <ul className="mt-4 space-y-2.5">
               {PROVIDERS.map((p) => (
                 <li key={p.name} className="flex items-center gap-3 rounded-xl border border-line bg-abyss/50 px-3.5 py-2.5">

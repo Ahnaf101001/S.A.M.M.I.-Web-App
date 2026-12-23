@@ -7,12 +7,12 @@ export function Emblem({ size = 32, className = "", animated = true }: { size?: 
     <svg width={size} height={size} viewBox="0 0 48 48" className={className} aria-hidden fill="none">
       <defs>
         <radialGradient id={`core-${id}`} cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#e0e7ff" />
-          <stop offset="45%" stopColor="#8b7cf8" />
+          <stop offset="0%" stopColor="#ecfeff" />
+          <stop offset="45%" stopColor="#22d3ee" />
           <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.2" />
         </radialGradient>
         <linearGradient id={`ring-${id}`} x1="0" y1="0" x2="48" y2="48">
-          <stop offset="0%" stopColor="#a79cfb" />
+          <stop offset="0%" stopColor="#67e8f9" />
           <stop offset="100%" stopColor="#22d3ee" />
         </linearGradient>
       </defs>
@@ -22,7 +22,7 @@ export function Emblem({ size = 32, className = "", animated = true }: { size?: 
         <path d="M24 41.5A17.5 17.5 0 0 1 6.5 24" stroke={`url(#ring-${id})`} strokeWidth="2" strokeLinecap="round" />
       </g>
       <g className={animated ? "animate-spin-slower" : undefined} style={{ transformOrigin: "24px 24px" }}>
-        <circle cx="24" cy="24" r="12" stroke="#8b7cf8" strokeOpacity="0.55" strokeDasharray="10 5" />
+        <circle cx="24" cy="24" r="12" stroke="#22d3ee" strokeOpacity="0.55" strokeDasharray="10 5" />
       </g>
       <circle cx="24" cy="24" r="6.5" fill={`url(#core-${id})`} />
       <circle cx="24" cy="24" r="2.2" fill="#fff" />

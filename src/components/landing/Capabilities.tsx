@@ -92,7 +92,7 @@ export function Capabilities() {
 
         {/* Local-first */}
         <Card className="md:col-span-3" delay={0.1}>
-          <IconBadge icon={Lock} color="#8b7cf8" />
+          <IconBadge icon={Lock} color="#22d3ee" />
           <h3 className="mt-5 font-display text-xl font-bold text-white">Local-first privacy, tuned for 4 GB VRAM</h3>
           <p className="mt-2 text-sm leading-relaxed text-ink-soft">
             qwen2.5:3b on Ollama or S.A.M.M.I.’s own llama.cpp server: 37/37 layers on the GPU, 2.3 GB VRAM, 74–78 tokens/s on an RTX 3050 Ti
@@ -105,7 +105,7 @@ export function Capabilities() {
               ["~76", "tok/s"],
             ].map(([v, l]) => (
               <div key={l} className="rounded-xl border border-line bg-abyss/60 py-2.5">
-                <p className="font-mono text-sm font-semibold text-periwinkle-soft">{v}</p>
+                <p className="font-mono text-sm font-semibold text-accent-soft">{v}</p>
                 <p className="text-[11px] text-ink-mute">{l}</p>
               </div>
             ))}

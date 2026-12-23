@@ -58,7 +58,7 @@ export const MODES: Record<
     media: "Local engines (ComfyUI / Forge) and FFmpeg only",
     voice: "Local Whisper STT · Kokoro neural TTS",
     privacy: "Conversations, voice, screenshots and media never leave the PC. No internet check, no model-list calls.",
-    accent: "#34d399",
+    accent: "#e2e8f0",
   },
   hybrid: {
     label: "Hybrid",
@@ -69,7 +69,7 @@ export const MODES: Record<
     media: "Auto: local engine first, cloud when available",
     voice: "Local first, cloud fallback",
     privacy: "PC-control requests stay local. If the connection drops, everything continues locally.",
-    accent: "#8b7cf8",
+    accent: "#22d3ee",
   },
   online: {
     label: "Online",
@@ -80,7 +80,7 @@ export const MODES: Record<
     media: "Cloud first (Imagen, gpt-image-1, Stability, fal, Luma, Runway)",
     voice: "Cloud first",
     privacy: "Data goes only to the provider your own key belongs to. Keys are DPAPI-encrypted on disk.",
-    accent: "#22d3ee",
+    accent: "#34d399",
   },
 };
 

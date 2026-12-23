@@ -38,7 +38,7 @@ export function CodeBlock({ code, className = "" }: { code: string; className?: 
                 <span className="text-ink-mute">{line}</span>
               ) : (
                 <>
-                  <span className="select-none text-periwinkle/70">› </span>
+                  <span className="select-none text-accent/70">› </span>
                   {line}
                 </>
               )}

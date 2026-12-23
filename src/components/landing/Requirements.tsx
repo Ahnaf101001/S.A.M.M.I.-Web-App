@@ -27,7 +27,7 @@ export function Requirements() {
                 <tr className="border-b border-line text-[11px] uppercase tracking-[0.16em] text-ink-mute">
                   <th scope="col" className="px-5 py-4 font-semibold"> </th>
                   <th scope="col" className="px-5 py-4 font-semibold">Minimum</th>
-                  <th scope="col" className="px-5 py-4 font-semibold text-periwinkle-soft">Recommended</th>
+                  <th scope="col" className="px-5 py-4 font-semibold text-accent-soft">Recommended</th>
                 </tr>
               </thead>
               <tbody>
@@ -59,7 +59,7 @@ export function Requirements() {
             {QUICK_START.map((s, i) => (
               <li key={s.title} className="glass relative rounded-3xl p-5 sm:p-6">
                 <div className="flex gap-4">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-periwinkle/15 font-display text-sm font-bold text-periwinkle-soft ring-1 ring-periwinkle/30">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent/15 font-display text-sm font-bold text-accent-soft ring-1 ring-accent/30">
                     {i + 1}
                   </span>
                   <div className="min-w-0 flex-1">
